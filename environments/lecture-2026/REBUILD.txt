@@ -1,0 +1,20 @@
+Lecture environment snapshot: Julia 1.13.5, Linux x86_64.
+
+This directory stores the Julia project, exact resolved dependency versions,
+optional LocalPreferences, package status, kernel settings and setup script.
+It does not contain notebooks, student files, Julia binaries or package sources.
+
+Rebuild on another compatible TLJH VM with Julia 1.13.5 already installed at
+/opt/julia/1.13.5/bin/julia:
+1. Extract this archive to a directory owned by the administrator.
+2. Run the included configure_julia_lecture_2026.sh with sudo and pass the
+   extracted directory as its first argument.
+3. Pkg.instantiate downloads the versions recorded in the saved Manifest.
+4. Select 'Julia 1.13.5 (Lecture 2026)' in JupyterLab.
+
+Keep this archive outside the VM, together with the lecture notebooks and the
+base TLJH installation configuration. Package downloads require their upstream
+sources to remain available. A VM/disk snapshot provides a stronger offline backup.
+
+The lecture project is read-only to students. To add experimental dependencies,
+use a separate writable copy of the project, rather than changing the course copy.

@@ -1,0 +1,7 @@
+{
+  "interrupt_mode":"signal",
+  "language":"julia",
+  "argv":["/opt/julia/1.13.5/bin/julia","-i","--color=yes","--startup-file=no","--project=/opt/julia/environments/lecture-2026","-e","import IJulia; IJulia.run_kernel()","{connection_file}"],
+  "env":{"JULIA_DEPOT_PATH":":","JULIA_LOAD_PATH":"@:@stdlib"},
+  "display_name":"Julia 1.13.5 (Lecture 2026)"
+}

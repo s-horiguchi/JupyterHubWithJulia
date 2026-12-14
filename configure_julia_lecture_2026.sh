@@ -85,7 +85,9 @@ isempty(missing) || error("Missing direct lecture dependencies: $(join(missing, 
 manifest_path = joinpath(course_env, "Manifest-v1.13.toml")
 isfile(manifest_path) || (manifest_path = joinpath(course_env, "Manifest.toml"))
 manifest = TOML.parsefile(manifest_path)
-get(manifest, "manifest_format", "") == "2.0" || error("Inspect this older manifest format before copying it.")
+manifest_format = get(manifest, "manifest_format", "unknown")
+println("Manifest: ", manifest_path, " (format ", manifest_format, ")")
+manifest_format in ("2.0", "2.1") || error("Unsupported manifest format: $(manifest_format)")
 for (name, entries) in get(manifest, "deps", Dict())
     for entry in entries
         haskey(entry, "path") && error("$(name) uses a local development path. Its source must be archived separately.")
